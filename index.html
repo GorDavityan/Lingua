@@ -1304,14 +1304,25 @@ function syncAudioStatusUI(){
   el.textContent=`${stateLabel} Regal Monarch all-audio.ogg: ${spriteManifest.totalClips} of ${totalCourse} clips`+(ttsQuotaHit?` (Free Tier 10/day quota reached; ${fbCount} Armenian + English fallback active)`:'');
 }
 
+async function fetchFirstOk(urls,opts){
+  for(const u of urls){
+    try{
+      const r=await fetch(u,opts);
+      if(r&&r.ok)return{res:r,url:u};
+    }catch{}
+  }
+  return null;
+}
+
 async function preloadAllAudio(force=false){
   if(spriteLoading&&!force)return spriteLoading;
   spriteLoading=(async()=>{
     try{
-      const [mRes,sRes,fbMRes]=await Promise.all([
-        fetch('/api/audio/manifest',{cache:'no-store'}).catch(()=>null),
-        fetch('/api/tts/status',{cache:'no-store'}).catch(()=>null),
-        !fbManifest?fetch('/audio/fallback-hy.json',{cache:'force-cache'}).catch(()=>null):Promise.resolve(null)
+      const staticHost=/\.github\.io$/i.test(location.hostname)||location.protocol==='file:';
+      const [mRes,sRes,fbHit]=await Promise.all([
+        staticHost?Promise.resolve(null):fetch('/api/audio/manifest',{cache:'no-store'}).catch(()=>null),
+        staticHost?Promise.resolve(null):fetch('/api/tts/status',{cache:'no-store'}).catch(()=>null),
+        !fbManifest?fetchFirstOk(['./public/audio/fallback-hy.json','/audio/fallback-hy.json'],{cache:'force-cache'}):Promise.resolve(null)
       ]);
       if(sRes&&sRes.ok){
         const st=await sRes.json().catch(()=>null);
@@ -1325,29 +1336,35 @@ async function preloadAllAudio(force=false){
           }
         }
       }
-      if(fbMRes&&fbMRes.ok){
-        fbManifest=await fbMRes.json().catch(()=>null);
+      if(fbHit){
+        const fbBase=fbHit.url.replace(/fallback-hy\.json.*$/,'');
+        fbManifest=await fbHit.res.json().catch(()=>null);
         if(fbManifest&&!fbBytes){
-          const fbOgg=await fetch('/audio/fallback-hy.ogg?v='+(fbManifest.version||1),{cache:'force-cache'}).catch(()=>null);
-          if(fbOgg&&fbOgg.ok){
-            fbBytes=await fbOgg.arrayBuffer();
+          const fbOggHit=await fetchFirstOk([fbBase+'fallback-hy.ogg?v='+(fbManifest.version||1),'./public/audio/fallback-hy.ogg?v='+(fbManifest.version||1),'/audio/fallback-hy.ogg?v='+(fbManifest.version||1)],{cache:'force-cache'});
+          if(fbOggHit){
+            fbBytes=await fbOggHit.res.arrayBuffer();
             decodeFallbackIfReady();
           }
         }
       }
       let manifest=mRes&&mRes.ok?await mRes.json().catch(()=>null):null;
+      let audioBase='./public/audio/';
       if(!manifest){
-        const fRes=await fetch('/audio/all-audio.json',{cache:'no-store'}).catch(()=>null);
-        if(fRes&&fRes.ok)manifest=await fRes.json().catch(()=>null);
+        const fHit=await fetchFirstOk(['./public/audio/all-audio.json','/audio/all-audio.json'],{cache:'no-store'});
+        if(fHit){
+          audioBase=fHit.url.replace(/all-audio\.json.*$/,'');
+          manifest=await fHit.res.json().catch(()=>null);
+        }
       }
       if(!manifest)return null;
       if(manifest.rateLimited)ttsQuotaHit=true;
       const versionChanged=!spriteManifest||spriteManifest.version!==manifest.version||force;
       spriteManifest=manifest;
       if(versionChanged||!spriteBytes){
-        const oggRes=await fetch('/audio/all-audio.ogg?v='+(manifest.version||Date.now()));
-        if(oggRes.ok){
-          spriteBytes=await oggRes.arrayBuffer();
+        const v=manifest.version||Date.now();
+        const oggHit=await fetchFirstOk([audioBase+'all-audio.ogg?v='+v,'./public/audio/all-audio.ogg?v='+v,'/audio/all-audio.ogg?v='+v]);
+        if(oggHit){
+          spriteBytes=await oggHit.res.arrayBuffer();
           spriteBuffer=null;
           await decodeSpriteIfReady();
         }
@@ -2135,7 +2152,7 @@ function settingsView(){const s=state.settings;return `<header class="pagehead">
  ${state.dir==='hy'?tog('translit',t('translit'),t('translitSub')):''}${tog('relaxed',t('relaxed'),t('relaxedSub'))}${state.dir==='en'?tog('speak',t('speakEx'),dictNS?t('speakSub'):t('speakNA')):''}</section>
  <section class="card"><h2>${t('sound')}</h2>${slider('speech',t('voiceVol'))}${slider('sfx',t('sfxVol'))}${tog('autoplay',t('autoplay'))}${tog('haptic',t('haptics'),t('hapticsSub'))}
  <div class="setrow"><span><b>${t('enVoice')}</b><small>Regal Monarch (.ogg)</small></span><span class="chip">Regal Monarch</span></div><p class="muted small" id="audiopreloadstatus">${spriteManifest?(spriteBuffer?'Preloaded':'Buffered')+' Regal Monarch all-audio.ogg: '+spriteManifest.totalClips+' of '+(spriteManifest.totalCourseKeys||spriteManifest.totalClips)+' clips':'Loading Regal Monarch all-audio.ogg...'}</p>
- <div class="row"><button class="btn" data-act="testVoice">${ic('speaker')}${t('testVoice')}</button><button class="btn" data-act="testVoice" data-slow="1">${ic('turtle')}${t('testSlow')}</button><button class="btn" data-act="syncRegal">${ic('spark')}${syncRegalBusy?'Merging...':'Merge Regal Monarch'}</button></div><p class="muted small">${t('audioNote')}</p></section>
+ <div class="row"><button class="btn" data-act="testVoice">${ic('speaker')}${t('testVoice')}</button><button class="btn" data-act="testVoice" data-slow="1">${ic('turtle')}${t('testSlow')}</button>${ttsStatus.configured&&(!spriteManifest||spriteManifest.totalClips<(spriteManifest.totalCourseKeys||250))?`<button class="btn" data-act="syncRegal">${ic('spark')}${syncRegalBusy?'Merging...':'Merge Regal Monarch'}</button>`:''}</div><p class="muted small">${t('audioNote')}</p></section>
  <section class="card"><h2>${t('look')}</h2><div class="setrow col"><b>${t('theme')}</b>${seg('theme',['system','light','dark'],v=>t('th_'+v))}</div><div class="setrow col"><b>${t('motion')}</b>${seg('motion',['system','reduce','full'],v=>t('mo_'+v))}</div><button class="btn" data-act="tab" data-v="bazaar">${ic('palette')}${t('skinsLink')}</button></section>
  <section class="card"><h2>${t('data')}</h2><p class="row">${ic('cloud')}<span id="syncline">${t('sync_'+cloud.status)}</span></p><button class="btn danger" data-act="reset">${resetArm?t('resetConfirm'):t('reset')}</button><p class="muted small">${t('version')}</p></section></div>`}
 

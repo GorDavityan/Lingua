@@ -28,7 +28,7 @@ const DISK_CACHE_DIR = '/tmp/lingua-tts-cache';
 
 app.use(express.json({ limit: '16kb' }));
 app.use(
-  '/audio',
+  ['/audio', '/public/audio'],
   express.static(AUDIO_DIR, {
     setHeaders(res, filePath) {
       if (filePath.endsWith('.ogg')) res.type('audio/ogg');
