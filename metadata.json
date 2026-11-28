@@ -1,0 +1,8 @@
+{
+  "name": "Lingua Village",
+  "description": "A gamified Armenian and English course set in a village you restore word by word.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

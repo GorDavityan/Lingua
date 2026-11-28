@@ -1,0 +1,1252 @@
+[
+  {
+    "key": "en:Hello! I want water.",
+    "lang": "en",
+    "text": "Hello! I want water."
+  },
+  {
+    "key": "hy:խնձոր",
+    "lang": "hy",
+    "text": "խնձոր"
+  },
+  {
+    "key": "en:apple",
+    "lang": "en",
+    "text": "apple"
+  },
+  {
+    "key": "hy:ջուր",
+    "lang": "hy",
+    "text": "ջուր"
+  },
+  {
+    "key": "en:water",
+    "lang": "en",
+    "text": "water"
+  },
+  {
+    "key": "hy:սուրճ",
+    "lang": "hy",
+    "text": "սուրճ"
+  },
+  {
+    "key": "en:coffee",
+    "lang": "en",
+    "text": "coffee"
+  },
+  {
+    "key": "hy:թեյ",
+    "lang": "hy",
+    "text": "թեյ"
+  },
+  {
+    "key": "en:tea",
+    "lang": "en",
+    "text": "tea"
+  },
+  {
+    "key": "hy:հաց",
+    "lang": "hy",
+    "text": "հաց"
+  },
+  {
+    "key": "en:bread",
+    "lang": "en",
+    "text": "bread"
+  },
+  {
+    "key": "hy:գիրք",
+    "lang": "hy",
+    "text": "գիրք"
+  },
+  {
+    "key": "en:book",
+    "lang": "en",
+    "text": "book"
+  },
+  {
+    "key": "hy:տուն",
+    "lang": "hy",
+    "text": "տուն"
+  },
+  {
+    "key": "en:house",
+    "lang": "en",
+    "text": "house"
+  },
+  {
+    "key": "hy:ծաղիկ",
+    "lang": "hy",
+    "text": "ծաղիկ"
+  },
+  {
+    "key": "en:flower",
+    "lang": "en",
+    "text": "flower"
+  },
+  {
+    "key": "hy:արև",
+    "lang": "hy",
+    "text": "արև"
+  },
+  {
+    "key": "en:sun",
+    "lang": "en",
+    "text": "sun"
+  },
+  {
+    "key": "hy:կատու",
+    "lang": "hy",
+    "text": "կատու"
+  },
+  {
+    "key": "en:cat",
+    "lang": "en",
+    "text": "cat"
+  },
+  {
+    "key": "hy:կաթ",
+    "lang": "hy",
+    "text": "կաթ"
+  },
+  {
+    "key": "en:milk",
+    "lang": "en",
+    "text": "milk"
+  },
+  {
+    "key": "hy:պանիր",
+    "lang": "hy",
+    "text": "պանիր"
+  },
+  {
+    "key": "en:cheese",
+    "lang": "en",
+    "text": "cheese"
+  },
+  {
+    "key": "hy:խաղող",
+    "lang": "hy",
+    "text": "խաղող"
+  },
+  {
+    "key": "en:grapes",
+    "lang": "en",
+    "text": "grapes"
+  },
+  {
+    "key": "hy:ծիրան",
+    "lang": "hy",
+    "text": "ծիրան"
+  },
+  {
+    "key": "en:apricot",
+    "lang": "en",
+    "text": "apricot"
+  },
+  {
+    "key": "hy:ձու",
+    "lang": "hy",
+    "text": "ձու"
+  },
+  {
+    "key": "en:egg",
+    "lang": "en",
+    "text": "egg"
+  },
+  {
+    "key": "hy:մեքենա",
+    "lang": "hy",
+    "text": "մեքենա"
+  },
+  {
+    "key": "en:car",
+    "lang": "en",
+    "text": "car"
+  },
+  {
+    "key": "hy:ավտոբուս",
+    "lang": "hy",
+    "text": "ավտոբուս"
+  },
+  {
+    "key": "en:bus",
+    "lang": "en",
+    "text": "bus"
+  },
+  {
+    "key": "hy:գնացք",
+    "lang": "hy",
+    "text": "գնացք"
+  },
+  {
+    "key": "en:train",
+    "lang": "en",
+    "text": "train"
+  },
+  {
+    "key": "hy:բանալի",
+    "lang": "hy",
+    "text": "բանալի"
+  },
+  {
+    "key": "en:key",
+    "lang": "en",
+    "text": "key"
+  },
+  {
+    "key": "hy:պայուսակ",
+    "lang": "hy",
+    "text": "պայուսակ"
+  },
+  {
+    "key": "en:bag",
+    "lang": "en",
+    "text": "bag"
+  },
+  {
+    "key": "hy:շուն",
+    "lang": "hy",
+    "text": "շուն"
+  },
+  {
+    "key": "en:dog",
+    "lang": "en",
+    "text": "dog"
+  },
+  {
+    "key": "hy:ծառ",
+    "lang": "hy",
+    "text": "ծառ"
+  },
+  {
+    "key": "en:tree",
+    "lang": "en",
+    "text": "tree"
+  },
+  {
+    "key": "hy:թռչուն",
+    "lang": "hy",
+    "text": "թռչուն"
+  },
+  {
+    "key": "en:bird",
+    "lang": "en",
+    "text": "bird"
+  },
+  {
+    "key": "hy:լուսին",
+    "lang": "hy",
+    "text": "լուսին"
+  },
+  {
+    "key": "en:moon",
+    "lang": "en",
+    "text": "moon"
+  },
+  {
+    "key": "hy:բարև",
+    "lang": "hy",
+    "text": "բարև"
+  },
+  {
+    "key": "en:hello",
+    "lang": "en",
+    "text": "hello"
+  },
+  {
+    "key": "hy:այո",
+    "lang": "hy",
+    "text": "այո"
+  },
+  {
+    "key": "en:yes",
+    "lang": "en",
+    "text": "yes"
+  },
+  {
+    "key": "hy:ոչ",
+    "lang": "hy",
+    "text": "ոչ"
+  },
+  {
+    "key": "en:no",
+    "lang": "en",
+    "text": "no"
+  },
+  {
+    "key": "hy:շնորհակալություն",
+    "lang": "hy",
+    "text": "շնորհակալություն"
+  },
+  {
+    "key": "en:thank you",
+    "lang": "en",
+    "text": "thank you"
+  },
+  {
+    "key": "hy:խնդրեմ",
+    "lang": "hy",
+    "text": "խնդրեմ"
+  },
+  {
+    "key": "en:please",
+    "lang": "en",
+    "text": "please"
+  },
+  {
+    "key": "hy:նուռ",
+    "lang": "hy",
+    "text": "նուռ"
+  },
+  {
+    "key": "en:pomegranate",
+    "lang": "en",
+    "text": "pomegranate"
+  },
+  {
+    "key": "hy:միս",
+    "lang": "hy",
+    "text": "միս"
+  },
+  {
+    "key": "en:meat",
+    "lang": "en",
+    "text": "meat"
+  },
+  {
+    "key": "hy:ձուկ",
+    "lang": "hy",
+    "text": "ձուկ"
+  },
+  {
+    "key": "en:fish",
+    "lang": "en",
+    "text": "fish"
+  },
+  {
+    "key": "hy:մեկ",
+    "lang": "hy",
+    "text": "մեկ"
+  },
+  {
+    "key": "en:one",
+    "lang": "en",
+    "text": "one"
+  },
+  {
+    "key": "hy:երկու",
+    "lang": "hy",
+    "text": "երկու"
+  },
+  {
+    "key": "en:two",
+    "lang": "en",
+    "text": "two"
+  },
+  {
+    "key": "hy:երեք",
+    "lang": "hy",
+    "text": "երեք"
+  },
+  {
+    "key": "en:three",
+    "lang": "en",
+    "text": "three"
+  },
+  {
+    "key": "hy:չորս",
+    "lang": "hy",
+    "text": "չորս"
+  },
+  {
+    "key": "en:four",
+    "lang": "en",
+    "text": "four"
+  },
+  {
+    "key": "hy:հինգ",
+    "lang": "hy",
+    "text": "հինգ"
+  },
+  {
+    "key": "en:five",
+    "lang": "en",
+    "text": "five"
+  },
+  {
+    "key": "hy:մեղր",
+    "lang": "hy",
+    "text": "մեղր"
+  },
+  {
+    "key": "en:honey",
+    "lang": "en",
+    "text": "honey"
+  },
+  {
+    "key": "hy:հյութ",
+    "lang": "hy",
+    "text": "հյութ"
+  },
+  {
+    "key": "en:juice",
+    "lang": "en",
+    "text": "juice"
+  },
+  {
+    "key": "hy:տորթ",
+    "lang": "hy",
+    "text": "տորթ"
+  },
+  {
+    "key": "en:cake",
+    "lang": "en",
+    "text": "cake"
+  },
+  {
+    "key": "hy:ներողություն",
+    "lang": "hy",
+    "text": "ներողություն"
+  },
+  {
+    "key": "en:sorry",
+    "lang": "en",
+    "text": "sorry"
+  },
+  {
+    "key": "hy:ընկեր",
+    "lang": "hy",
+    "text": "ընկեր"
+  },
+  {
+    "key": "en:friend",
+    "lang": "en",
+    "text": "friend"
+  },
+  {
+    "key": "hy:ինքնաթիռ",
+    "lang": "hy",
+    "text": "ինքնաթիռ"
+  },
+  {
+    "key": "en:airplane",
+    "lang": "en",
+    "text": "airplane"
+  },
+  {
+    "key": "hy:տոմս",
+    "lang": "hy",
+    "text": "տոմս"
+  },
+  {
+    "key": "en:ticket",
+    "lang": "en",
+    "text": "ticket"
+  },
+  {
+    "key": "hy:քարտեզ",
+    "lang": "hy",
+    "text": "քարտեզ"
+  },
+  {
+    "key": "en:map",
+    "lang": "en",
+    "text": "map"
+  },
+  {
+    "key": "hy:փողոց",
+    "lang": "hy",
+    "text": "փողոց"
+  },
+  {
+    "key": "en:street",
+    "lang": "en",
+    "text": "street"
+  },
+  {
+    "key": "hy:կայարան",
+    "lang": "hy",
+    "text": "կայարան"
+  },
+  {
+    "key": "en:station",
+    "lang": "en",
+    "text": "station"
+  },
+  {
+    "key": "hy:քաղաք",
+    "lang": "hy",
+    "text": "քաղաք"
+  },
+  {
+    "key": "en:city",
+    "lang": "en",
+    "text": "city"
+  },
+  {
+    "key": "hy:մայր",
+    "lang": "hy",
+    "text": "մայր"
+  },
+  {
+    "key": "en:mother",
+    "lang": "en",
+    "text": "mother"
+  },
+  {
+    "key": "hy:հայր",
+    "lang": "hy",
+    "text": "հայր"
+  },
+  {
+    "key": "en:father",
+    "lang": "en",
+    "text": "father"
+  },
+  {
+    "key": "hy:քույր",
+    "lang": "hy",
+    "text": "քույր"
+  },
+  {
+    "key": "en:sister",
+    "lang": "en",
+    "text": "sister"
+  },
+  {
+    "key": "hy:եղբայր",
+    "lang": "hy",
+    "text": "եղբայր"
+  },
+  {
+    "key": "en:brother",
+    "lang": "en",
+    "text": "brother"
+  },
+  {
+    "key": "hy:կարմիր",
+    "lang": "hy",
+    "text": "կարմիր"
+  },
+  {
+    "key": "en:red",
+    "lang": "en",
+    "text": "red"
+  },
+  {
+    "key": "hy:կապույտ",
+    "lang": "hy",
+    "text": "կապույտ"
+  },
+  {
+    "key": "en:blue",
+    "lang": "en",
+    "text": "blue"
+  },
+  {
+    "key": "hy:կանաչ",
+    "lang": "hy",
+    "text": "կանաչ"
+  },
+  {
+    "key": "en:green",
+    "lang": "en",
+    "text": "green"
+  },
+  {
+    "key": "hy:դեղին",
+    "lang": "hy",
+    "text": "դեղին"
+  },
+  {
+    "key": "en:yellow",
+    "lang": "en",
+    "text": "yellow"
+  },
+  {
+    "key": "hy:վեց",
+    "lang": "hy",
+    "text": "վեց"
+  },
+  {
+    "key": "en:six",
+    "lang": "en",
+    "text": "six"
+  },
+  {
+    "key": "hy:յոթ",
+    "lang": "hy",
+    "text": "յոթ"
+  },
+  {
+    "key": "en:seven",
+    "lang": "en",
+    "text": "seven"
+  },
+  {
+    "key": "hy:ութ",
+    "lang": "hy",
+    "text": "ութ"
+  },
+  {
+    "key": "en:eight",
+    "lang": "en",
+    "text": "eight"
+  },
+  {
+    "key": "hy:ինը",
+    "lang": "hy",
+    "text": "ինը"
+  },
+  {
+    "key": "en:nine",
+    "lang": "en",
+    "text": "nine"
+  },
+  {
+    "key": "hy:տասը",
+    "lang": "hy",
+    "text": "տասը"
+  },
+  {
+    "key": "en:ten",
+    "lang": "en",
+    "text": "ten"
+  },
+  {
+    "key": "hy:տատիկ",
+    "lang": "hy",
+    "text": "տատիկ"
+  },
+  {
+    "key": "en:grandmother",
+    "lang": "en",
+    "text": "grandmother"
+  },
+  {
+    "key": "hy:պապիկ",
+    "lang": "hy",
+    "text": "պապիկ"
+  },
+  {
+    "key": "en:grandfather",
+    "lang": "en",
+    "text": "grandfather"
+  },
+  {
+    "key": "hy:լեռ",
+    "lang": "hy",
+    "text": "լեռ"
+  },
+  {
+    "key": "en:mountain",
+    "lang": "en",
+    "text": "mountain"
+  },
+  {
+    "key": "hy:ուրախ",
+    "lang": "hy",
+    "text": "ուրախ"
+  },
+  {
+    "key": "en:happy",
+    "lang": "en",
+    "text": "happy"
+  },
+  {
+    "key": "hy:հոգնած",
+    "lang": "hy",
+    "text": "հոգնած"
+  },
+  {
+    "key": "en:tired",
+    "lang": "en",
+    "text": "tired"
+  },
+  {
+    "key": "hy:մեծ",
+    "lang": "hy",
+    "text": "մեծ"
+  },
+  {
+    "key": "en:big",
+    "lang": "en",
+    "text": "big"
+  },
+  {
+    "key": "hy:փոքր",
+    "lang": "hy",
+    "text": "փոքր"
+  },
+  {
+    "key": "en:small",
+    "lang": "en",
+    "text": "small"
+  },
+  {
+    "key": "hy:այսօր",
+    "lang": "hy",
+    "text": "այսօր"
+  },
+  {
+    "key": "en:today",
+    "lang": "en",
+    "text": "today"
+  },
+  {
+    "key": "hy:վաղը",
+    "lang": "hy",
+    "text": "վաղը"
+  },
+  {
+    "key": "en:tomorrow",
+    "lang": "en",
+    "text": "tomorrow"
+  },
+  {
+    "key": "hy:առավոտ",
+    "lang": "hy",
+    "text": "առավոտ"
+  },
+  {
+    "key": "en:morning",
+    "lang": "en",
+    "text": "morning"
+  },
+  {
+    "key": "hy:գիշեր",
+    "lang": "hy",
+    "text": "գիշեր"
+  },
+  {
+    "key": "en:night",
+    "lang": "en",
+    "text": "night"
+  },
+  {
+    "key": "hy:երաժշտություն",
+    "lang": "hy",
+    "text": "երաժշտություն"
+  },
+  {
+    "key": "en:music",
+    "lang": "en",
+    "text": "music"
+  },
+  {
+    "key": "hy:երգ",
+    "lang": "hy",
+    "text": "երգ"
+  },
+  {
+    "key": "en:song",
+    "lang": "en",
+    "text": "song"
+  },
+  {
+    "key": "hy:պար",
+    "lang": "hy",
+    "text": "պար"
+  },
+  {
+    "key": "en:dance",
+    "lang": "en",
+    "text": "dance"
+  },
+  {
+    "key": "hy:գեղեցիկ",
+    "lang": "hy",
+    "text": "գեղեցիկ"
+  },
+  {
+    "key": "en:beautiful",
+    "lang": "en",
+    "text": "beautiful"
+  },
+  {
+    "key": "hy:Բարև ձեզ։",
+    "lang": "hy",
+    "text": "Բարև ձեզ։"
+  },
+  {
+    "key": "en:Hello.",
+    "lang": "en",
+    "text": "Hello."
+  },
+  {
+    "key": "hy:Մի սուրճ, խնդրեմ։",
+    "lang": "hy",
+    "text": "Մի սուրճ, խնդրեմ։"
+  },
+  {
+    "key": "en:One coffee, please.",
+    "lang": "en",
+    "text": "One coffee, please."
+  },
+  {
+    "key": "hy:Ինչքա՞ն արժե։",
+    "lang": "hy",
+    "text": "Ինչքա՞ն արժե։"
+  },
+  {
+    "key": "en:How much does it cost?",
+    "lang": "en",
+    "text": "How much does it cost?"
+  },
+  {
+    "key": "hy:Շնորհակալություն։",
+    "lang": "hy",
+    "text": "Շնորհակալություն։"
+  },
+  {
+    "key": "en:Thank you.",
+    "lang": "en",
+    "text": "Thank you."
+  },
+  {
+    "key": "hy:Հաշիվը, խնդրեմ։",
+    "lang": "hy",
+    "text": "Հաշիվը, խնդրեմ։"
+  },
+  {
+    "key": "en:The bill, please.",
+    "lang": "en",
+    "text": "The bill, please."
+  },
+  {
+    "key": "hy:Որտե՞ղ է կանգառը։",
+    "lang": "hy",
+    "text": "Որտե՞ղ է կանգառը։"
+  },
+  {
+    "key": "en:Where is the bus stop?",
+    "lang": "en",
+    "text": "Where is the bus stop?"
+  },
+  {
+    "key": "hy:Ես ջուր եմ ուզում։",
+    "lang": "hy",
+    "text": "Ես ջուր եմ ուզում։"
+  },
+  {
+    "key": "en:I want water.",
+    "lang": "en",
+    "text": "I want water."
+  },
+  {
+    "key": "hy:Ես հաց եմ ուզում։",
+    "lang": "hy",
+    "text": "Ես հաց եմ ուզում։"
+  },
+  {
+    "key": "en:I want bread.",
+    "lang": "en",
+    "text": "I want bread."
+  },
+  {
+    "key": "hy:Ես թեյ եմ ուզում։",
+    "lang": "hy",
+    "text": "Ես թեյ եմ ուզում։"
+  },
+  {
+    "key": "en:I want tea.",
+    "lang": "en",
+    "text": "I want tea."
+  },
+  {
+    "key": "hy:Ինչպե՞ս ես։",
+    "lang": "hy",
+    "text": "Ինչպե՞ս ես։"
+  },
+  {
+    "key": "en:How are you?",
+    "lang": "en",
+    "text": "How are you?"
+  },
+  {
+    "key": "hy:Ես լավ եմ։",
+    "lang": "hy",
+    "text": "Ես լավ եմ։"
+  },
+  {
+    "key": "en:I am fine.",
+    "lang": "en",
+    "text": "I am fine."
+  },
+  {
+    "key": "hy:Մեկ տոմս, խնդրեմ։",
+    "lang": "hy",
+    "text": "Մեկ տոմս, խնդրեմ։"
+  },
+  {
+    "key": "en:One ticket, please.",
+    "lang": "en",
+    "text": "One ticket, please."
+  },
+  {
+    "key": "hy:Որտե՞ղ է կայարանը։",
+    "lang": "hy",
+    "text": "Որտե՞ղ է կայարանը։"
+  },
+  {
+    "key": "en:Where is the station?",
+    "lang": "en",
+    "text": "Where is the station?"
+  },
+  {
+    "key": "hy:Սա իմ տունն է։",
+    "lang": "hy",
+    "text": "Սա իմ տունն է։"
+  },
+  {
+    "key": "en:This is my house.",
+    "lang": "en",
+    "text": "This is my house."
+  },
+  {
+    "key": "hy:Ես հայերեն եմ սովորում։",
+    "lang": "hy",
+    "text": "Ես հայերեն եմ սովորում։"
+  },
+  {
+    "key": "en:I am learning Armenian.",
+    "lang": "en",
+    "text": "I am learning Armenian."
+  },
+  {
+    "key": "hy:Ես անգլերեն եմ սովորում։",
+    "lang": "hy",
+    "text": "Ես անգլերեն եմ սովորում։"
+  },
+  {
+    "key": "en:I am learning English.",
+    "lang": "en",
+    "text": "I am learning English."
+  },
+  {
+    "key": "hy:Ես սիրում եմ ծիրան։",
+    "lang": "hy",
+    "text": "Ես սիրում եմ ծիրան։"
+  },
+  {
+    "key": "en:I love apricots.",
+    "lang": "en",
+    "text": "I love apricots."
+  },
+  {
+    "key": "hy:Բարի լույս։",
+    "lang": "hy",
+    "text": "Բարի լույս։"
+  },
+  {
+    "key": "en:Good morning.",
+    "lang": "en",
+    "text": "Good morning."
+  },
+  {
+    "key": "hy:Ցտեսություն։",
+    "lang": "hy",
+    "text": "Ցտեսություն։"
+  },
+  {
+    "key": "en:Goodbye.",
+    "lang": "en",
+    "text": "Goodbye."
+  },
+  {
+    "key": "hy:Բարի գիշեր։",
+    "lang": "hy",
+    "text": "Բարի գիշեր։"
+  },
+  {
+    "key": "en:Good night.",
+    "lang": "en",
+    "text": "Good night."
+  },
+  {
+    "key": "hy:Այսօր եղանակը լավ է։",
+    "lang": "hy",
+    "text": "Այսօր եղանակը լավ է։"
+  },
+  {
+    "key": "en:The weather is nice today.",
+    "lang": "en",
+    "text": "The weather is nice today."
+  },
+  {
+    "key": "hy:Վաղը ես գնում եմ Երևան։",
+    "lang": "hy",
+    "text": "Վաղը ես գնում եմ Երևան։"
+  },
+  {
+    "key": "en:Tomorrow I am going to Yerevan.",
+    "lang": "en",
+    "text": "Tomorrow I am going to Yerevan."
+  },
+  {
+    "key": "hy:Ես հոգնած եմ, բայց ուրախ։",
+    "lang": "hy",
+    "text": "Ես հոգնած եմ, բայց ուրախ։"
+  },
+  {
+    "key": "en:I am tired but happy.",
+    "lang": "en",
+    "text": "I am tired but happy."
+  },
+  {
+    "key": "hy:Այս երգը շատ գեղեցիկ է։",
+    "lang": "hy",
+    "text": "Այս երգը շատ գեղեցիկ է։"
+  },
+  {
+    "key": "en:This song is very beautiful.",
+    "lang": "en",
+    "text": "This song is very beautiful."
+  },
+  {
+    "key": "hy:Արի պարենք։",
+    "lang": "hy",
+    "text": "Արի պարենք։"
+  },
+  {
+    "key": "en:Let's dance!",
+    "lang": "en",
+    "text": "Let's dance!"
+  },
+  {
+    "key": "hy:Խնձորը կարմիր է։",
+    "lang": "hy",
+    "text": "Խնձորը կարմիր է։"
+  },
+  {
+    "key": "en:The apple is red.",
+    "lang": "en",
+    "text": "The apple is red."
+  },
+  {
+    "key": "hy:Երկինքը կապույտ է։",
+    "lang": "hy",
+    "text": "Երկինքը կապույտ է։"
+  },
+  {
+    "key": "en:The sky is blue.",
+    "lang": "en",
+    "text": "The sky is blue."
+  },
+  {
+    "key": "hy:Իմ մայրը տանն է։",
+    "lang": "hy",
+    "text": "Իմ մայրը տանն է։"
+  },
+  {
+    "key": "en:My mother is at home.",
+    "lang": "en",
+    "text": "My mother is at home."
+  },
+  {
+    "key": "hy:Ես երկու քույր ունեմ։",
+    "lang": "hy",
+    "text": "Ես երկու քույր ունեմ։"
+  },
+  {
+    "key": "en:I have two sisters.",
+    "lang": "en",
+    "text": "I have two sisters."
+  },
+  {
+    "key": "hy:այբ",
+    "lang": "hy",
+    "text": "այբ"
+  },
+  {
+    "key": "hy:բեն",
+    "lang": "hy",
+    "text": "բեն"
+  },
+  {
+    "key": "hy:գիմ",
+    "lang": "hy",
+    "text": "գիմ"
+  },
+  {
+    "key": "hy:դա",
+    "lang": "hy",
+    "text": "դա"
+  },
+  {
+    "key": "hy:եչ",
+    "lang": "hy",
+    "text": "եչ"
+  },
+  {
+    "key": "hy:զա",
+    "lang": "hy",
+    "text": "զա"
+  },
+  {
+    "key": "hy:է",
+    "lang": "hy",
+    "text": "է"
+  },
+  {
+    "key": "hy:ըթ",
+    "lang": "hy",
+    "text": "ըթ"
+  },
+  {
+    "key": "hy:թո",
+    "lang": "hy",
+    "text": "թո"
+  },
+  {
+    "key": "hy:ժե",
+    "lang": "hy",
+    "text": "ժե"
+  },
+  {
+    "key": "hy:ինի",
+    "lang": "hy",
+    "text": "ինի"
+  },
+  {
+    "key": "hy:լյուն",
+    "lang": "hy",
+    "text": "լյուն"
+  },
+  {
+    "key": "hy:խե",
+    "lang": "hy",
+    "text": "խե"
+  },
+  {
+    "key": "hy:ծա",
+    "lang": "hy",
+    "text": "ծա"
+  },
+  {
+    "key": "hy:կեն",
+    "lang": "hy",
+    "text": "կեն"
+  },
+  {
+    "key": "hy:հո",
+    "lang": "hy",
+    "text": "հո"
+  },
+  {
+    "key": "hy:ձա",
+    "lang": "hy",
+    "text": "ձա"
+  },
+  {
+    "key": "hy:ղատ",
+    "lang": "hy",
+    "text": "ղատ"
+  },
+  {
+    "key": "hy:ճե",
+    "lang": "hy",
+    "text": "ճե"
+  },
+  {
+    "key": "hy:մեն",
+    "lang": "hy",
+    "text": "մեն"
+  },
+  {
+    "key": "hy:յի",
+    "lang": "hy",
+    "text": "յի"
+  },
+  {
+    "key": "hy:նու",
+    "lang": "hy",
+    "text": "նու"
+  },
+  {
+    "key": "hy:շա",
+    "lang": "hy",
+    "text": "շա"
+  },
+  {
+    "key": "hy:ո",
+    "lang": "hy",
+    "text": "ո"
+  },
+  {
+    "key": "hy:չա",
+    "lang": "hy",
+    "text": "չա"
+  },
+  {
+    "key": "hy:պե",
+    "lang": "hy",
+    "text": "պե"
+  },
+  {
+    "key": "hy:ջե",
+    "lang": "hy",
+    "text": "ջե"
+  },
+  {
+    "key": "hy:ռա",
+    "lang": "hy",
+    "text": "ռա"
+  },
+  {
+    "key": "hy:սե",
+    "lang": "hy",
+    "text": "սե"
+  },
+  {
+    "key": "hy:վեվ",
+    "lang": "hy",
+    "text": "վեվ"
+  },
+  {
+    "key": "hy:տյուն",
+    "lang": "hy",
+    "text": "տյուն"
+  },
+  {
+    "key": "hy:րե",
+    "lang": "hy",
+    "text": "րե"
+  },
+  {
+    "key": "hy:ցո",
+    "lang": "hy",
+    "text": "ցո"
+  },
+  {
+    "key": "hy:ու",
+    "lang": "hy",
+    "text": "ու"
+  },
+  {
+    "key": "hy:փյուր",
+    "lang": "hy",
+    "text": "փյուր"
+  },
+  {
+    "key": "hy:քե",
+    "lang": "hy",
+    "text": "քե"
+  },
+  {
+    "key": "hy:և",
+    "lang": "hy",
+    "text": "և"
+  },
+  {
+    "key": "hy:օ",
+    "lang": "hy",
+    "text": "օ"
+  },
+  {
+    "key": "hy:ֆե",
+    "lang": "hy",
+    "text": "ֆե"
+  }
+]

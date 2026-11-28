@@ -1,0 +1,16 @@
+{
+  "name": "lingua-village",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "echo \"Static site ready\"",
+    "lint": "node --check server.js && node --check audioSprite.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "express": "^4.21.2"
+  }
+}
