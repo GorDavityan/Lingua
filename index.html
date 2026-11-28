@@ -1254,19 +1254,52 @@ function checkBadges(){const got=[];for(const [id,,test] of BADGES){if(!state.ba
 /* ---------- AUDIO ---------- */
 let clip=null,ttsNS=null,dictNS=null,speakingBtn=null,fbVoiceCache=null;
 const reduceMotion=()=>state.settings.motion==='reduce'||(state.settings.motion==='system'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-let audioCtx=null,spriteManifest=null,spriteBytes=null,spriteBuffer=null,spriteLoading=null,spriteSrc=null,spriteDecodePromise=null;
+let audioCtx=null,audioUnlocked=false,spriteManifest=null,spriteBytes=null,spriteBuffer=null,spriteLoading=null,spriteSrc=null,spriteDecodePromise=null;
 let fbManifest=null,fbBytes=null,fbBuffer=null,fbDecodePromise=null;
 let ttsStatus={configured:false,voice:'Regal Monarch'};
 let ttsQuotaHit=false,syncRegalBusy=false,ttsReqSeq=0,quotaToastShown=false;
 const regalMemCache=new Map();
 
-function ensureAudioCtx(){
+function canPlayOgg(){
+  try{
+    const a=document.createElement('audio');
+    return Boolean(a&&a.canPlayType&&a.canPlayType('audio/ogg; codecs="vorbis"'));
+  }catch{return false}
+}
+
+function unlockAudioCtx(ctx){
+  if(!ctx)return;
+  try{
+    if(navigator.audioSession&&navigator.audioSession.type!=='playback'){
+      navigator.audioSession.type='playback';
+    }
+  }catch{}
+  if(ctx.state==='suspended'){
+    ctx.resume().catch(()=>{});
+  }
+  if(!audioUnlocked){
+    try{
+      const b=ctx.createBuffer(1,1,22050);
+      const s=ctx.createBufferSource();
+      s.buffer=b;
+      s.connect(ctx.destination);
+      s.start(0);
+      audioUnlocked=true;
+    }catch{}
+  }
+}
+
+function ensureAudioCtx(fromGesture=false){
   if(!audioCtx){
     const AC=window.AudioContext||window.webkitAudioContext;
     if(AC)audioCtx=new AC();
   }
-  if(audioCtx&&audioCtx.state==='suspended'){
-    audioCtx.resume().catch(()=>{});
+  if(audioCtx){
+    if(fromGesture){
+      unlockAudioCtx(audioCtx);
+    }else if(audioCtx.state==='suspended'){
+      audioCtx.resume().catch(()=>{});
+    }
   }
   return audioCtx;
 }
@@ -1297,11 +1330,11 @@ function decodeFallbackIfReady(){
 function syncAudioStatusUI(){
   const el=document.getElementById('audiopreloadstatus');
   if(!el)return;
-  if(!spriteManifest){el.textContent='Loading Regal Monarch all-audio.ogg...';return}
+  if(!spriteManifest){el.textContent='Loading Regal Monarch audio...';return}
   const stateLabel=spriteBuffer?'Preloaded':'Buffered';
   const totalCourse=spriteManifest.totalCourseKeys||spriteManifest.totalClips;
   const fbCount=fbManifest?fbManifest.totalClips:0;
-  el.textContent=`${stateLabel} Regal Monarch all-audio.ogg: ${spriteManifest.totalClips} of ${totalCourse} clips`+(ttsQuotaHit?` (Free Tier 10/day quota reached; ${fbCount} Armenian + English fallback active)`:'');
+  el.textContent=`${stateLabel} Regal Monarch audio: ${spriteManifest.totalClips} of ${totalCourse} clips`+(ttsQuotaHit?` (Free Tier 10/day quota reached; ${fbCount} Armenian + English fallback active)`:'');
 }
 
 async function fetchFirstOk(urls,opts){
@@ -1312,6 +1345,21 @@ async function fetchFirstOk(urls,opts){
     }catch{}
   }
   return null;
+}
+
+async function fetchAndDecodeSprite(base,stem,version,setBytes,setBuf,decodeFn,opts){
+  const oggFirst=canPlayOgg();
+  const exts=oggFirst?['ogg','m4a']:['m4a','ogg'];
+  for(const ext of exts){
+    const hit=await fetchFirstOk([`${base}${stem}.${ext}?v=${version}`,`./public/audio/${stem}.${ext}?v=${version}`,`/audio/${stem}.${ext}?v=${version}`],opts);
+    if(!hit)continue;
+    const bytes=await hit.res.arrayBuffer();
+    setBytes(bytes);
+    setBuf(null);
+    const decoded=await decodeFn();
+    if(decoded)return true;
+  }
+  return false;
 }
 
 async function preloadAllAudio(force=false){
@@ -1340,11 +1388,7 @@ async function preloadAllAudio(force=false){
         const fbBase=fbHit.url.replace(/fallback-hy\.json.*$/,'');
         fbManifest=await fbHit.res.json().catch(()=>null);
         if(fbManifest&&!fbBytes){
-          const fbOggHit=await fetchFirstOk([fbBase+'fallback-hy.ogg?v='+(fbManifest.version||1),'./public/audio/fallback-hy.ogg?v='+(fbManifest.version||1),'/audio/fallback-hy.ogg?v='+(fbManifest.version||1)],{cache:'force-cache'});
-          if(fbOggHit){
-            fbBytes=await fbOggHit.res.arrayBuffer();
-            decodeFallbackIfReady();
-          }
+          await fetchAndDecodeSprite(fbBase,'fallback-hy',fbManifest.version||1,b=>{fbBytes=b},b=>{fbBuffer=b},decodeFallbackIfReady,{cache:'force-cache'});
         }
       }
       let manifest=mRes&&mRes.ok?await mRes.json().catch(()=>null):null;
@@ -1362,12 +1406,7 @@ async function preloadAllAudio(force=false){
       spriteManifest=manifest;
       if(versionChanged||!spriteBytes){
         const v=manifest.version||Date.now();
-        const oggHit=await fetchFirstOk([audioBase+'all-audio.ogg?v='+v,'./public/audio/all-audio.ogg?v='+v,'/audio/all-audio.ogg?v='+v]);
-        if(oggHit){
-          spriteBytes=await oggHit.res.arrayBuffer();
-          spriteBuffer=null;
-          await decodeSpriteIfReady();
-        }
+        await fetchAndDecodeSprite(audioBase,'all-audio',v,b=>{spriteBytes=b},b=>{spriteBuffer=b},decodeSpriteIfReady);
       }
       syncAudioStatusUI();
       if(route==='settings')render();
@@ -1379,8 +1418,8 @@ async function preloadAllAudio(force=false){
   return spriteLoading;
 }
 
-['pointerdown','keydown'].forEach(ev=>{
-  window.addEventListener(ev,()=>{ensureAudioCtx();decodeSpriteIfReady();decodeFallbackIfReady()},{passive:true});
+['touchstart','pointerdown','keydown','click'].forEach(ev=>{
+  window.addEventListener(ev,()=>{ensureAudioCtx(true);decodeSpriteIfReady();decodeFallbackIfReady()},{passive:true});
 });
 
 function fallbackEnVoice(){
@@ -1424,10 +1463,10 @@ function hasFallbackAudio(text,lang){
   return ('speechSynthesis' in window);
 }
 function canHearText(text,lang){
-  return Boolean(hasSpriteAudio(text,lang)||hasFallbackAudio(text,lang)||(ttsStatus.configured&&!ttsQuotaHit));
+  return Boolean(!spriteManifest||hasSpriteAudio(text,lang)||hasFallbackAudio(text,lang)||(ttsStatus.configured&&!ttsQuotaHit));
 }
 function canHearOfflineText(text,lang){
-  return Boolean(hasSpriteAudio(text,lang)||hasFallbackAudio(text,lang));
+  return Boolean(!spriteManifest||hasSpriteAudio(text,lang)||hasFallbackAudio(text,lang));
 }
 const tgtLang=()=>state.dir;          /* language being learned */
 const natLang=()=>state.dir==='hy'?'en':'hy';
@@ -1447,7 +1486,7 @@ function playing(on,btn){
 
 function playDecodedSegment(buf,startSec,durSec,slow,btn,vol,reqId){
   if(reqId!==ttsReqSeq)return false;
-  const ctx=ensureAudioCtx();
+  const ctx=ensureAudioCtx(true);
   if(!ctx||!buf)return false;
   try{
     const src=ctx.createBufferSource();
@@ -1509,7 +1548,7 @@ async function playRegalRemote(text,lang,slow,btn,quiet,vol,reqId){
     const bin=atob(data.audio);
     const bytes=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    const ctx=ensureAudioCtx();
+    const ctx=ensureAudioCtx(true);
     if(ctx){
       const decoded=await ctx.decodeAudioData(bytes.buffer.slice(0));
       if(reqId!==ttsReqSeq)return;
@@ -1546,7 +1585,7 @@ function say(text,lang,slow=false,btn=null,quiet=false){
   const vol=state.settings.speech/100;
   if(!vol){toast(t('muted'),'speaker');return}
 
-  ensureAudioCtx();
+  const ctx=ensureAudioCtx(true);
   const key=lang+':'+text;
   const memBuf=regalMemCache.get(key);
   if(memBuf){
@@ -1561,7 +1600,8 @@ function say(text,lang,slow=false,btn=null,quiet=false){
   }
 
   (async()=>{
-    if(spriteLoading&&!spriteManifest)await spriteLoading;
+    if(ctx&&ctx.state==='suspended')await ctx.resume().catch(()=>{});
+    if(spriteLoading&&(!spriteManifest||!spriteBuffer))await spriteLoading;
     if(spriteBytes&&!spriteBuffer)await decodeSpriteIfReady();
     if(fbBytes&&!fbBuffer)await decodeFallbackIfReady();
     if(reqId!==ttsReqSeq)return;

@@ -13,6 +13,7 @@ export const AUDIO_DIR = path.join(__dirname, 'public', 'audio');
 export const BASE_AUDIO_PATH = path.join(AUDIO_DIR, 'base-audio.json');
 export const REGAL_CLIPS_DIR = path.join(AUDIO_DIR, 'regal-clips');
 export const SPRITE_OGG_PATH = path.join(AUDIO_DIR, 'all-audio.ogg');
+export const SPRITE_M4A_PATH = path.join(AUDIO_DIR, 'all-audio.m4a');
 export const SPRITE_MANIFEST_PATH = path.join(AUDIO_DIR, 'all-audio.json');
 
 const SAMPLE_RATE = 24000;
@@ -161,17 +162,33 @@ async function doBuildAudioSprite() {
     await fs.writeFile(combinedPcmPath, Buffer.concat(pcmChunks));
 
     const oggTmpPath = path.join(AUDIO_DIR, `all-audio.tmp.${process.pid}.ogg`);
-    await execFileAsync('ffmpeg', [
-      '-y',
-      '-loglevel', 'error',
-      '-f', 's16le',
-      '-ar', String(SAMPLE_RATE),
-      '-ac', '1',
-      '-i', combinedPcmPath,
-      '-c:a', 'libvorbis',
-      '-q:a', '5',
-      '-f', 'ogg',
-      oggTmpPath,
+    const m4aTmpPath = path.join(AUDIO_DIR, `all-audio.tmp.${process.pid}.m4a`);
+    await Promise.all([
+      execFileAsync('ffmpeg', [
+        '-y',
+        '-loglevel', 'error',
+        '-f', 's16le',
+        '-ar', String(SAMPLE_RATE),
+        '-ac', '1',
+        '-i', combinedPcmPath,
+        '-c:a', 'libvorbis',
+        '-q:a', '5',
+        '-f', 'ogg',
+        oggTmpPath,
+      ]),
+      execFileAsync('ffmpeg', [
+        '-y',
+        '-loglevel', 'error',
+        '-f', 's16le',
+        '-ar', String(SAMPLE_RATE),
+        '-ac', '1',
+        '-i', combinedPcmPath,
+        '-c:a', 'aac',
+        '-b:a', '64k',
+        '-movflags', '+faststart',
+        '-f', 'mp4',
+        m4aTmpPath,
+      ]),
     ]);
 
     const manifest = {
@@ -180,6 +197,7 @@ async function doBuildAudioSprite() {
       totalClips: Object.keys(sprites).length,
       regalCount,
       totalDuration,
+      formats: ['ogg', 'm4a'],
       sprites,
     };
 
@@ -187,6 +205,7 @@ async function doBuildAudioSprite() {
     await fs.writeFile(manifestTmpPath, JSON.stringify(manifest), 'utf8');
 
     await fs.rename(oggTmpPath, SPRITE_OGG_PATH);
+    await fs.rename(m4aTmpPath, SPRITE_M4A_PATH);
     await fs.rename(manifestTmpPath, SPRITE_MANIFEST_PATH);
 
     return manifest;

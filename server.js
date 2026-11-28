@@ -32,10 +32,15 @@ app.use(
   express.static(AUDIO_DIR, {
     setHeaders(res, filePath) {
       if (filePath.endsWith('.ogg')) res.type('audio/ogg');
+      else if (filePath.endsWith('.m4a')) res.type('audio/mp4');
       res.setHeader('Cache-Control', 'no-cache');
     },
   })
 );
+app.use('/public/assets', express.static(path.join(__dirname, 'public', 'assets')));
+app.get('/presentation.html', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'presentation.html'));
+});
 
 let aiClient = null;
 function getAI() {
