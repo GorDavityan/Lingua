@@ -2,16 +2,409 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lingua Village — Design Book</title>
-  <meta http-equiv="refresh" content="0; url=./public/assets/aistudio/Lingua-Village-Design-Book_9eefff13.pdf">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lingua Village — Diploma Presentation</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f1e6; color: #1f4a3b; display: grid; place-items: center; min-height: 100vh; margin: 0; }
-    a { color: #1f4a3b; font-weight: 600; }
+    :root {
+      --bg: #0f1914;
+      --surface: rgba(24, 38, 31, 0.92);
+      --border: rgba(244, 241, 230, 0.14);
+      --text: #f4f1e6;
+      --muted: rgba(244, 241, 230, 0.65);
+      --accent: #f0943f;
+      --pine: #1f4a3b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .deck {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+    }
+    .stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px 8px;
+      touch-action: pan-y;
+    }
+    .slide-frame {
+      position: relative;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      background: #f4f1e6;
+    }
+    .slide-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 25, 20, 0.72);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.16s, opacity 0.16s, transform 0.16s;
+      z-index: 5;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--pine);
+      border-color: rgba(240, 148, 63, 0.6);
+    }
+    .nav-btn:disabled { opacity: 0.22; cursor: default; }
+    .nav-prev { left: 14px; }
+    .nav-next { right: 14px; }
+    .bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 16px max(10px, env(safe-area-inset-bottom));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .bar-left, .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .counter {
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+    }
+    .progress-wrap {
+      flex: 1 1 180px;
+      max-width: 420px;
+      height: 6px;
+      background: rgba(244, 241, 230, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 4.16%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn.primary {
+      background: var(--pine);
+      border-color: rgba(240, 148, 63, 0.45);
+    }
+    .btn.primary:hover { background: #275d4a; }
+    .grid-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 17, 14, 0.94);
+      backdrop-filter: blur(12px);
+      z-index: 20;
+      display: none;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .grid-modal.open { display: flex; }
+    .grid-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .grid-head h2 { margin: 0; font-size: 17px; }
+    .grid-list {
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      padding-bottom: 20px;
+    }
+    .thumb {
+      border: 2px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1b2a23;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      color: var(--text);
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .thumb:hover { transform: translateY(-2px); border-color: rgba(244, 241, 230, 0.4); }
+    .thumb.active { border-color: var(--accent); }
+    .thumb img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .thumb span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 8px;
+    }
+    @media (max-width: 720px) {
+      .stage { padding: 8px 6px 4px; }
+      .nav-btn { width: 38px; height: 38px; }
+      .nav-prev { left: 6px; }
+      .nav-next { right: 6px; }
+      .title { display: none; }
+      .progress-wrap { display: none; }
+      .btn { padding: 6px 10px; font-size: 12px; }
+    }
+    :fullscreen .stage { padding: 10px; }
+    :fullscreen .bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    :fullscreen .bar:hover,
+    :fullscreen .deck.show-ui .bar { opacity: 1; }
   </style>
 </head>
 <body>
-  <p>Opening <a href="./public/assets/aistudio/Lingua-Village-Design-Book_9eefff13.pdf">Lingua Village Design Book (PDF)</a>…</p>
-  <script>location.replace('./public/assets/aistudio/Lingua-Village-Design-Book_9eefff13.pdf');</script>
+  <div class="deck" id="deck">
+    <main class="stage" id="stage">
+      <button class="nav-btn nav-prev" id="prevBtn" aria-label="Previous slide">&#10094;</button>
+      <div class="slide-frame" id="slideFrame">
+        <img class="slide-img" id="slideImg" alt="Lingua Village Design Book Slide">
+      </div>
+      <button class="nav-btn nav-next" id="nextBtn" aria-label="Next slide">&#10095;</button>
+    </main>
+
+    <footer class="bar">
+      <div class="bar-left">
+        <span class="title">Lingua Village — Design Book</span>
+        <span class="counter" id="counter">1 / 24</span>
+      </div>
+      <div class="progress-wrap" id="progressWrap" title="Jump to slide">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="bar-right">
+        <button class="btn" id="gridBtn" type="button">All slides</button>
+        <button class="btn" id="fsBtn" type="button">Fullscreen</button>
+        <a class="btn primary" href="./">Open Game</a>
+        <a class="btn" href="./public/assets/aistudio/Lingua-Village-Design-Book_9eefff13.pdf" download="Lingua-Village-Design-Book.pdf">PDF</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="grid-modal" id="gridModal" aria-hidden="true">
+    <div class="grid-head">
+      <h2>All Slides (24)</h2>
+      <button class="btn" id="closeGridBtn" type="button">Close</button>
+    </div>
+    <div class="grid-list" id="gridList"></div>
+  </div>
+
+  <script>
+    const TOTAL = 24;
+    const slideUrl = (n) => `./public/slides/slide-${String(n).padStart(2, '0')}.webp`;
+    const imgEl = document.getElementById('slideImg');
+    const counterEl = document.getElementById('counter');
+    const fillEl = document.getElementById('progressFill');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const deckEl = document.getElementById('deck');
+    const gridModal = document.getElementById('gridModal');
+    const gridList = document.getElementById('gridList');
+
+    let cur = (() => {
+      const m = location.hash.match(/slide=(\d+)/);
+      const n = m ? Number(m[1]) : 1;
+      return n >= 1 && n <= TOTAL ? n : 1;
+    })();
+
+    const preloadCache = new Set();
+    function preload(n) {
+      if (n < 1 || n > TOTAL || preloadCache.has(n)) return;
+      preloadCache.add(n);
+      const im = new Image();
+      im.src = slideUrl(n);
+    }
+
+    function show(n) {
+      cur = Math.max(1, Math.min(TOTAL, n));
+      imgEl.src = slideUrl(cur);
+      imgEl.alt = `Lingua Village Design Book — Slide ${cur} of ${TOTAL}`;
+      counterEl.textContent = `${cur} / ${TOTAL}`;
+      fillEl.style.width = `${(cur / TOTAL) * 100}%`;
+      prevBtn.disabled = cur === 1;
+      nextBtn.disabled = cur === TOTAL;
+      if (location.hash !== `#slide=${cur}`) {
+        history.replaceState(null, '', `#slide=${cur}`);
+      }
+      preload(cur + 1);
+      preload(cur + 2);
+      preload(cur - 1);
+      document.querySelectorAll('.thumb').forEach((t, idx) => {
+        t.classList.toggle('active', idx + 1 === cur);
+      });
+    }
+
+    prevBtn.addEventListener('click', () => show(cur - 1));
+    nextBtn.addEventListener('click', () => show(cur + 1));
+
+    document.getElementById('slideFrame').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      if (x < rect.width * 0.28) show(cur - 1);
+      else show(cur + 1);
+    });
+
+    document.getElementById('progressWrap').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      show(Math.max(1, Math.ceil(ratio * TOTAL)));
+    });
+
+    function buildGrid() {
+      if (gridList.children.length) return;
+      const frag = document.createDocumentFragment();
+      for (let i = 1; i <= TOTAL; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'thumb' + (i === cur ? ' active' : '');
+        btn.innerHTML = `<img loading="lazy" src="${slideUrl(i)}" alt="Slide ${i}"><span>Slide ${i}</span>`;
+        btn.addEventListener('click', () => {
+          show(i);
+          closeGrid();
+        });
+        frag.appendChild(btn);
+      }
+      gridList.appendChild(frag);
+    }
+
+    function openGrid() {
+      buildGrid();
+      gridModal.classList.add('open');
+      gridModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeGrid() {
+      gridModal.classList.remove('open');
+      gridModal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('gridBtn').addEventListener('click', openGrid);
+    document.getElementById('closeGridBtn').addEventListener('click', closeGrid);
+
+    document.getElementById('fsBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        (deckEl.requestFullscreen || document.documentElement.requestFullscreen).call(deckEl).catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    let uiTimer = 0;
+    document.addEventListener('mousemove', () => {
+      deckEl.classList.add('show-ui');
+      clearTimeout(uiTimer);
+      uiTimer = setTimeout(() => deckEl.classList.remove('show-ui'), 2000);
+    }, { passive: true });
+
+    let touchX = null;
+    const stageEl = document.getElementById('stage');
+    stageEl.addEventListener('touchstart', (e) => {
+      touchX = e.changedTouches?.[0]?.clientX ?? null;
+    }, { passive: true });
+    stageEl.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = (e.changedTouches?.[0]?.clientX ?? touchX) - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 45) show(dx < 0 ? cur + 1 : cur - 1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (gridModal.classList.contains('open')) {
+        if (e.key === 'Escape') closeGrid();
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        show(cur + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        show(cur - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        show(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        show(TOTAL);
+      } else if (e.key === 'f' || e.key === 'F') {
+        document.getElementById('fsBtn').click();
+      } else if (e.key === 'g' || e.key === 'G') {
+        openGrid();
+      }
+    });
+
+    show(cur);
+  </script>
 </body>
 </html>

@@ -38,6 +38,7 @@ app.use(
   })
 );
 app.use('/public/assets', express.static(path.join(__dirname, 'public', 'assets')));
+app.use('/public/slides', express.static(path.join(__dirname, 'public', 'slides')));
 app.get('/presentation.html', (_req, res) => {
   res.sendFile(path.join(__dirname, 'presentation.html'));
 });
